@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Roboto Slab', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+
+  --accent-teal: #31a3a3;
+  --accent-teal-dark: #258585;
+  --ink-primary: #111111;
+  --ink-secondary: #333333;
+  --ink-muted: #666666;
+  --surface-muted: #f5f5f5;
+  --border-subtle: #e5e5e5;
+
+  /* Emil Kowalski custom easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--ink-primary);
+    background-color: #ffffff;
+  }
+
+  h1, h2, .font-serif-heading {
+    font-family: var(--font-serif);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+}
+
+/* Tactile button press feedback (Emil Kowalski design engineering) */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Marquee continuous linear motion */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Modal / Popover subtle entrance (never from scale(0)) */
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 240ms var(--ease-out) forwards;
+}
+
+@keyframes dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-enter {
+  transform-origin: top center;
+  animation: dropdown-enter 180ms var(--ease-out) forwards;
+}
+
+/* Pointer-gated hover zoom for category tiles */
+.gem-zoom-img {
+  transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .gem-zoom-img {
+    transform: scale(1.07);
+  }
+}
+
+/* Reduced motion support (gentler, not zero) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .animate-modal-enter,
+  .animate-dropdown-enter {
+    animation: fade-only 160ms ease forwards;
+  }
+  .gem-zoom-img,
+  .btn-tactile {
+    transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .btn-tactile:active {
+    transform: none;
+  }
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tabular numbers for carat weights & mm dimensions */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
